@@ -1,0 +1,176 @@
+# MesaData 🍣
+### Dashboard de análisis e inteligencia operativa para restaurantes independientes
+
+MesaData es una aplicación web construida con Python y Streamlit que convierte los datos de ventas de un restaurante en decisiones operativas concretas: qué pedir al proveedor, cuánto personal necesita cada día y qué platos son realmente rentables.
+
+---
+
+## El problema que resuelve
+
+El dueño de un restaurante pequeño toma decisiones críticas cada semana completamente a ciegas. Sin herramientas de análisis, gestiona el stock por intuición, descubre los problemas financieros a final de mes con el gestor y no sabe qué platos le generan más beneficio real. MesaData traduce los datos del TPV en información accionable sin necesidad de conocimientos técnicos.
+
+**Usuario objetivo:** dueño-operador de restaurante independiente con facturación entre 100.000€ y 500.000€ anuales, sin equipo de análisis propio.
+
+---
+
+## Funcionalidades principales
+
+### Resumen general
+- KPIs de ingresos, beneficio operativo, margen bruto y ticket medio con comparativa automática respecto al mismo periodo del año anterior
+- Alertas automáticas: caída de ingresos superior al 20% semanal, rating por debajo de 3.5, platos sin ventas en los últimos 7 días
+- Heatmap de pedidos por día de la semana y mes
+- Evolución de ingresos por canal y segmento de cliente
+- Análisis de retención adaptativo según el periodo seleccionado
+
+### Análisis de platos
+- Cuadrante estratégico: volumen vs margen (estrella, vaca, interrogante, perro)
+- Top 10 platos por ingresos con margen visual por color
+- Análisis de rentabilidad por categoría
+- Filtros por plato individual, categoría o todos
+
+### Planificación futura
+- Predicción de demanda con Prophet (22 modelos entrenados sobre 10 años de histórico)
+- Proyección de ingresos y clientes para cualquier periodo futuro
+- Cálculo de personal necesario por rol y día, con tabla editable en tiempo real
+- Coste laboral previsto para el periodo
+- Lista de ingredientes a pedir al proveedor en kg con descarga HTML imprimible
+- Horario de personal descargable con campos para escribir nombres
+
+### Actualización de datos
+- Carga diaria de CSVs exportados por el TPV
+- Validación automática de formato, tipos y rangos de valores
+- Deduplicación por order_id para evitar registros duplicados
+- Añadir nuevos platos a la carta con sus ingredientes
+
+---
+
+## Stack tecnológico
+
+| Componente | Tecnología |
+|---|---|
+| Interfaz | Streamlit |
+| Análisis de datos | Pandas · NumPy |
+| Visualización | Plotly |
+| Predicción de demanda | Prophet (Meta) |
+| Lenguaje | Python 3.11+ |
+
+---
+
+## Estructura del proyecto
+
+```
+MesaData/
+├── app.py                    # Aplicación principal Streamlit
+├── entrenar_modelos.py       # Entrena y guarda los modelos Prophet en disco
+├── 01_explorar.py            # Exploración inicial del dataset
+├── 02_limpiar.py             # Pipeline de limpieza de datos
+├── 03_metricas.py            # Cálculo de métricas clave
+├── 04_graficos.py            # Generación de gráficos estáticos
+├── 05_rentabilidad.py        # Análisis de rentabilidad por plato
+├── 06_prediccion.py          # Script de predicción standalone
+├── data/
+│   ├── sushi_orders.csv
+│   ├── sushi_order_items.csv
+│   ├── sushi_daily_pnl.csv
+│   ├── sushi_customers.csv
+│   ├── sushi_reviews.csv
+│   ├── sushi_staff.csv
+│   ├── sushi_ingredients.csv
+│   └── clean/                # Datos procesados (generados por 02_limpiar.py)
+├── models/
+│   └── all_models.pkl        # Modelos Prophet pre-entrenados (generado por entrenar_modelos.py)
+└── output/                   # Gráficos y archivos generados
+```
+
+---
+
+## Instalación y uso
+
+### Requisitos
+- Python 3.11 o superior
+- pip
+
+### 1. Clonar el repositorio
+
+```bash
+git clone https://github.com/tu-usuario/mesadata.git
+cd mesadata
+```
+
+### 2. Instalar dependencias
+
+```bash
+pip install streamlit pandas numpy plotly prophet openpyxl
+```
+
+### 3. Preparar los datos
+
+Coloca los archivos CSV originales en la carpeta `data/` y ejecuta el pipeline de limpieza:
+
+```bash
+py 02_limpiar.py
+```
+
+### 4. Entrenar los modelos de predicción
+
+Este paso tarda entre 2 y 5 minutos y solo es necesario ejecutarlo una vez, o cuando se añadan datos nuevos:
+
+```bash
+py entrenar_modelos.py
+```
+
+### 5. Lanzar la aplicación
+
+```bash
+streamlit run app.py
+```
+
+La app se abre automáticamente en `http://localhost:8501`
+
+---
+
+## Dataset
+
+El proyecto utiliza un dataset público de un restaurante de sushi que cubre 10 años de actividad (2015–2024):
+
+| Archivo | Filas | Descripción |
+|---|---|---|
+| sushi_orders.csv | 83.890 | Un pedido por fila |
+| sushi_order_items.csv | 998.920 | Un plato por línea de pedido |
+| sushi_daily_pnl.csv | 3.652 | P&L por día |
+| sushi_customers.csv | 1.800 | Clientes únicos |
+| sushi_reviews.csv | 15.146 | Reseñas con valoración 1-5 |
+| sushi_staff.csv | 11 | Personal contratado en el periodo |
+
+El archivo `sushi_ingredients.csv` es de elaboración propia y contiene la receta de cada plato del menú con los ingredientes y cantidades en gramos.
+
+---
+
+## Actualización de datos
+
+El sistema permite actualizar los datos diariamente desde la sección **Actualización de datos** de la app. Los archivos deben exportarse desde el TPV con el mismo nombre y formato que los originales. El sistema valida el formato, elimina duplicados y reentrena los modelos automáticamente.
+
+---
+
+## Limitaciones conocidas
+
+- Prophet asume que el futuro se parece al pasado. Cambios estructurales en el negocio (nueva carta, nueva ubicación) requieren tiempo para que el modelo se adapte.
+- La predicción de personal es una estimación basada en ratios históricos, no en turnos ni contratos reales.
+- El análisis de ingredientes depende de que `sushi_ingredients.csv` esté correctamente rellenado para cada plato.
+- Los datos del dataset público cubren hasta diciembre de 2024. En producción, la carga diaria mantiene el sistema actualizado.
+
+---
+
+## Siguientes pasos
+
+- Integración directa con TPV mediante API para eliminar la carga manual de CSVs
+- Predicción de demanda por franja horaria
+- Análisis de sentimiento en reseñas de Google Maps y TripAdvisor
+- Módulo de gestión de proveedores con histórico de precios
+- Versión SaaS multi-restaurante
+
+---
+
+## Autor
+
+Desarrollado por Alejandro Molina como Trabajo de Fin de Grado en Data Science e Inteligencia Artificial para Evolve.

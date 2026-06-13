@@ -1,0 +1,76 @@
+item,ingrediente,unidades_previstas,gramos_por_unidad,gramos_totales
+California Roll,Rice,494,60.0,29640.0
+California Roll,Crab (imitation),494,40.0,19760.0
+California Roll,Avocado,494,30.0,14820.0
+California Roll,Cucumber,494,20.0,9880.0
+California Roll,Nori,494,5.0,2470.0
+Dragon Roll,Rice,297,60.0,17820.0
+Dragon Roll,Shrimp,297,50.0,14850.0
+Dragon Roll,Avocado,297,40.0,11880.0
+Dragon Roll,Cucumber,297,20.0,5940.0
+Dragon Roll,Nori,297,5.0,1485.0
+Edamame,Edamame,374,150.0,56100.0
+Edamame,Salt,374,3.0,1122.0
+Green Tea,Green tea leaves,319,3.0,957.0
+Green Tea,Water,319,300.0,95700.0
+Gyoza (6pc),Gyoza wrapper,289,60.0,17340.0
+Gyoza (6pc),Pork mince,289,60.0,17340.0
+Gyoza (6pc),Cabbage,289,40.0,11560.0
+Gyoza (6pc),Ginger,289,5.0,1445.0
+Gyoza (6pc),Garlic,289,3.0,867.0
+Japanese Whisky (shot),Japanese Whisky,36,30.0,1080.0
+Matcha Ice Cream,Milk,202,100.0,20200.0
+Matcha Ice Cream,Sugar,202,30.0,6060.0
+Matcha Ice Cream,Matcha powder,202,5.0,1010.0
+Matcha Ice Cream,Cream,202,50.0,10100.0
+Miso Soup,Miso paste,348,15.0,5220.0
+Miso Soup,Dashi stock,348,250.0,87000.0
+Miso Soup,Tofu,348,30.0,10440.0
+Miso Soup,Seaweed,348,3.0,1044.0
+Miso Soup,Green onion,348,5.0,1740.0
+Mochi (3pc),Rice flour,142,60.0,8520.0
+Mochi (3pc),Sugar,142,30.0,4260.0
+Mochi (3pc),Red bean paste,142,45.0,6390.0
+Mochi (3pc),Cornstarch,142,10.0,1420.0
+Mochi (3pc),Water,142,50.0,7100.0
+Omakase Set (15pc),Rice,85,150.0,12750.0
+Omakase Set (15pc),Assorted fish,85,200.0,17000.0
+Omakase Set (15pc),Nori,85,15.0,1275.0
+Omakase Set (15pc),Wasabi,85,10.0,850.0
+Omakase Set (15pc),Ginger,85,10.0,850.0
+Rainbow Roll,Rice,225,60.0,13500.0
+Rainbow Roll,Crab (imitation),225,30.0,6750.0
+Rainbow Roll,Assorted fish,225,80.0,18000.0
+Rainbow Roll,Avocado,225,25.0,5625.0
+Rainbow Roll,Nori,225,5.0,1125.0
+Sake (carafe),Sake,85,180.0,15300.0
+Salmon Nigiri (2pc),Rice,437,40.0,17480.0
+Salmon Nigiri (2pc),Salmon,437,40.0,17480.0
+Salmon Nigiri (2pc),Wasabi,437,2.0,874.0
+Sapporo Beer,Beer,90,350.0,31500.0
+Sashimi Platter (10pc),Salmon,204,80.0,16320.0
+Sashimi Platter (10pc),Tuna,204,60.0,12240.0
+Sashimi Platter (10pc),Yellowtail,204,60.0,12240.0
+Sashimi Platter (10pc),Wasabi,204,5.0,1020.0
+Sashimi Platter (10pc),Ginger,204,10.0,2040.0
+Spicy Tuna Roll,Rice,448,60.0,26880.0
+Spicy Tuna Roll,Tuna,448,50.0,22400.0
+Spicy Tuna Roll,Sriracha,448,5.0,2240.0
+Spicy Tuna Roll,Mayo,448,10.0,4480.0
+Spicy Tuna Roll,Nori,448,5.0,2240.0
+Truffle Salmon Roll,Rice,127,60.0,7620.0
+Truffle Salmon Roll,Salmon,127,50.0,6350.0
+Truffle Salmon Roll,Truffle oil,127,5.0,635.0
+Truffle Salmon Roll,Cream cheese,127,20.0,2540.0
+Truffle Salmon Roll,Nori,127,5.0,635.0
+Tuna Nigiri (2pc),Rice,391,40.0,15640.0
+Tuna Nigiri (2pc),Tuna,391,40.0,15640.0
+Tuna Nigiri (2pc),Wasabi,391,2.0,782.0
+Yellowtail Nigiri (2pc),Rice,290,40.0,11600.0
+Yellowtail Nigiri (2pc),Yellowtail,290,40.0,11600.0
+Yellowtail Nigiri (2pc),Wasabi,290,2.0,580.0
+Yuzu Lemonade,Yuzu juice,153,30.0,4590.0
+Yuzu Lemonade,Lemon juice,153,20.0,3060.0
+Yuzu Lemonade,Sugar,153,15.0,2295.0
+Yuzu Lemonade,Water,153,200.0,30600.0
+Yuzu Lemonade,Ice,153,100.0,15300.0
